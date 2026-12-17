@@ -142,6 +142,17 @@ Every store needs a privacy policy page and reasons for each permission. Once li
 - Verified on a MacBook Air (macOS 27); fixed the Swift helper build, ICC v2 white point, and Display P3 screenshots.
 - Engine 1 (detection: EDID, ICC v2/v4, provenance) and Engine 2 (reproduction: physically ordered colour pipeline).
 
+## What the data says
+
+[docs/contrast-study.md](docs/contrast-study.md) runs every text/background pair of Tailwind CSS and IBM Carbon through each
+target display (`npm run study`). In short, with the eye adapted to each screen:
+
+- Pairs that pass WCAG AA on paper mostly survive ordinary LCDs, CRTs and plasma (0–6% fail): WCAG's margin holds.
+- On a **black-and-white display, status colours collapse**: Tailwind's error red and info blue become nearly the same grey.
+  That is WCAG 1.4.1 (*use of colour*) failing in practice, which a contrast checker never sees.
+- **E-paper** breaks 27–36% of AA pairs and loses many subtle surface tints.
+- Not yet modelled, and likely the biggest real-world effects: brightness, room glare and TN viewing angle.
+
 ## How it's built
 
 ```
